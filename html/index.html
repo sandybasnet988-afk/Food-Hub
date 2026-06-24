@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Hub Nepal | Food that will make you come</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <!-- Loader -->
+    <div class="loader" id="loader">
+        <div class="loader-circle"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-300 py-4">
+        <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-12">
+            <div class="flex justify-between items-center">
+                <a href="#home" class="flex items-center gap-2">
+                    <div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center">
+                        <i class="fas fa-utensils text-white text-lg"></i>
+                    </div>
+                    <span class="text-white font-display text-2xl font-bold">Food Hub</span>
+                </a>
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#home" class="nav-link text-white font-medium hover:text-primary transition-colors active">Home</a>
+                    <a href="#about" class="nav-link text-white font-medium hover:text-primary transition-colors">About</a>
+                    <a href="#menu" class="nav-link text-white font-medium hover:text-primary transition-colors">Menu</a>
+                    <a href="#gallery" class="nav-link text-white font-medium hover:text-primary transition-colors">Gallery</a>
+                    <a href="#reviews" class="nav-link text-white font-medium hover:text-primary transition-colors">Reviews</a>
+
+                    <a href="#contact" class="nav-link text-white font-medium hover:text-primary transition-colors">Contact</a>
+                </div>
+                <div class="hidden md:flex items-center gap-4">
+                    <button id="reservationBtn" class="bg-primary hover:bg-primary-dark text-white px-6 py-2.5 rounded-full font-semibold transition-all duration-300 transform hover:scale-105 shadow-lg">Book a Table</button>
+                </div>
+                <button id="mobileMenuBtn" class="md:hidden text-white text-2xl">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="mobile-menu fixed top-0 right-0 w-80 h-full bg-secondary z-50 p-8 shadow-2xl">
+
+        <button id="closeMenuBtn" class="absolute top-6 right-6 text-white text-2xl">
+            <i class="fas fa-times"></i>
+        </button>
+        <div class="flex flex-col gap-6 mt-16">
+            <a href="#home" class="mobile-link text-white text-xl font-medium hover:text-primary transition-colors">Home</a>
+            <a href="#about" class="mobile-link text-white text-xl font-medium hover:text-primary transition-colors">About</a>
+            <a href="#menu" class="mobile-link text-white text-xl font-medium hover:text-primary transition-colors">Menu</a>
+            <a href="#gallery" class="mobile-link text-white text-xl font-medium hover:text-primary transition-colors">Gallery</a>
+            <a href="#testimonials" class="mobile-link text-white text-xl font-medium hover:text-primary transition-colors">Reviews</a>
+            <a href="#contact" class="mobile-link text-white text-xl font-medium hover:text-primary transition-colors">Contact</a>
+            <button id="mobileReservationBtn" class="bg-primary hover:bg-primary-dark text-white px-6 py-3 rounded-full font-semibold transition-all duration-300 mt-4">Book a Table</button>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative w-full min-h-screen flex items-center overflow-hidden">
+        <div class="absolute inset-0">
+            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1920&q=80" alt="Food Hub Nepal restaurant interior" class="w-full h-full object-cover">
+            <div class="hero-bg absolute inset-0"></div>
+        </div>
+        <canvas id="particles"></canvas>
+        <div class="relative z-10 w-full px-4 sm:px-6 lg:px-8 xl:px-12 py-32">
+            <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
+                <div class="text-white reveal active">
+                    <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full mb-6 border border-white/20">
+                        <i class="fas fa-star text-accent"></i>
+                        <span class="text-sm font-medium">Kathmandu&apos;s Finest Culinary Destination</span>
+                    </div>
+                    <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl font-bold leading-tight mb-6">
+                        Taste the World in <span class="text-primary">Nepal</span>
+                    </h1>
+                    <p class="text-xl sm:text-2xl text-gray-200 mb-8 font-light italic">"Food that will make you come"</p>
+                    <p class="text-gray-300 text-lg mb-10 max-w-lg">
+                        Experience an unforgettable fusion of authentic Nepali, Japanese, and Italian cuisines crafted by master chefs in the heart of Kathmandu.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#menu" class="bg-primary hover:bg-primary-dark text-white px-8 py-4 rounded-full font-semibold transition-all duration-300 transform hover:scale-105 shadow-lg inline-flex items-center gap-2">
+                            Explore Menu <i class="fas fa-arrow-right"></i>
+                        </a>
+                        <button id="heroReservationBtn" class="border-2 border-white text-white hover:bg-white hover:text-secondary px-8 py-4 rounded-full font-semibold transition-all duration-300 inline-flex items-center gap-2">Reserve Now</button>
+                    </div>
+                    <div class="flex gap-8 mt-12">
+                        <div>
+                            <h3 class="text-3xl font-bold text-primary">15+</h3>
+                            <p class="text-gray-300 text-sm">Years Experience</p>
+                        </div>
+                        <div>
+                            <h3 class="text-3xl font-bold text-primary">3</h3>
+                            <p class="text-gray-300 text-sm">Cuisines Served</p>
+                        </div>
+                        <div>
+                            <h3 class="text-3xl font-bold text-primary">10k+</h3>
+                            <p class="text-gray-300 text-sm">Happy Guests</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="hidden lg:flex justify-center relative">
+                    <div class="relative float-animation">
+                        <div class="w-80 h-80 sm:w-96 sm:h-96 rounded-full overflow-hidden border-4 border-primary/30 shadow-2xl">
+                            <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=800&q=80" alt="Gourmet dish at Food Hub Nepal" class="w-full h-full object-cover">
+                        </div>
+                        <div class="absolute -top-4 -right-4 w-24 h-24 bg-primary rounded-full flex items-center justify-center shadow-lg spin-slow">
+                            <div class="text-center text-white">
+                                <i class="fas fa-percent text-xl"></i>
+                                <p class="text-xs font-bold">20% OFF</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cuisine Flags Banner -->
+    <section class="w-full py-8 bg-white border-b border-gray-100">
+        <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-12">
+            <div class="max-w-7xl mx-auto flex flex-wrap justify-center gap-8 sm:gap-16">
+                <div class="flex items-center gap-3 reveal">
+                    <div class="w-12 h-12 rounded-full cuisine-badge-nepali flex items-center justify-center text-white shadow-lg"><i class="fas fa-mountain"></i></div>
+                    <div>
+                        <h4 class="font-display font-bold text-secondary">Nepali</h4>
+                        <p class="text-xs text-gray-500">Authentic Himalayan Flavors</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3 reveal">
+                    <div class="w-12 h-12 rounded-full cuisine-badge-japanese flex items-center justify-center text-white shadow-lg"><i class="fas fa-fish"></i></div>
+                    <div>
+                        <h4 class="font-display font-bold text-secondary">Japanese</h4>
+                        <p class="text-xs text-gray-500">Fresh Sushi &amp; Ramen</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3 reveal">
+                    <div class="w-12 h-12 rounded-full cuisine-badge-italian flex items-center justify-center text-white shadow-lg"><i class="fas fa-pizza-slice"></i></div>
+                    <div>
+                        <h4 class="font-display font-bold text-secondary">Italian</h4>
+                        <p class="text-xs text-gray-500">Classic Pasta &amp; Pizza</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="w-full py-24 bg-cream">
+        <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-12">
+            <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
+                <div class="relative reveal">
+                    <div class="grid grid-cols-2 gap-4">
+                        <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=600&q=80" alt="Chef preparing Nepali dish" class="rounded-2xl shadow-lg w-full h-64 object-cover">
+                        <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=600&q=80" alt="Food Hub kitchen" class="rounded-2xl shadow-lg w-full h-64 object-cover mt-8">
+                    </div>
+                    <div class="absolute -bottom-6 -right-6 bg-primary text-white p-6 rounded-2xl shadow-xl">
+                        <p class="font-display text-4xl font-bold">15+</p>
+                        <p class="text-sm">Years of<br>Excellence</p>
+                    </div>
+                </div>
+                <div class="reveal">
+                    <div class="inline-flex items-center gap-2 text-primary font-semibold mb-4"><span class="w-8 h-0.5 bg-primary"></span><span>About Us</span></div>
+                    <h2 class="font-display text-4xl sm:text-5xl font-bold text-secondary mb-6">Nepal&apos;s Gateway to Global Flavors</h2>
+                    <p class="text-gray-600 text-lg mb-6 leading-relaxed">
+                        Located in the heart of Kathmandu, Food Hub brings together three extraordinary culinary traditions under one roof.
+                    </p>
+                    <p class="text-gray-600 text-lg mb-8 leading-relaxed">
+                        Our chefs hail from Nepal, Japan, and Italy, ensuring every dish is prepared with authenticity and respect for tradition.
+                    </p>
+                    <div class="grid sm:grid-cols-2 gap-6 mb-8">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0"><i class="fas fa-pepper-hot text-primary text-xl"></i></div>
+                            <div><h4 class="font-semibold text-secondary text-lg">Authentic Spices</h4><p class="text-gray-600 text-sm">Imported from origin countries</p></div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0"><i class="fas fa-fish text-primary text-xl"></i></div>
+                            <div><h4 class="font-semibold text-secondary text-lg">Fresh Seafood</h4><p class="text-gray-600 text-sm">Daily delivery for sushi</p></div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0"><i class="fas fa-fire text-primary text-xl"></i></div>
+                            <div><h4 class="font-semibold text-secondary text-lg">Wood-Fired Oven</h4><p class="text-gray-600 text-sm">For authentic Italian pizza</p></div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0"><i class="fas fa-award text-primary text-xl"></i></div>
+                            <div><h4 class="font-semibold text-secondary text-lg">Award Winning</h4><p class="text-gray-600 text-sm">Best fusion restaurant</p></div>
+                        </div>
+                    </div>
+                    <a href="#menu" class="bg-secondary hover:bg-dark text-white px-8 py-4 rounded-full font-semibold transition-all duration-300 inline-flex items-center gap-2">View Our Menu <i class="fas fa-utensils"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="w-full py-24 bg-white">
+        <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-12">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                    <div class="inline-flex items-center gap-2 text-primary font-semibold mb-4"><span class="w-8 h-0.5 bg-primary"></span><span>Our Menu</span><span class="w-8 h-0.5 bg-primary"></span></div>
+                    <h2 class="font-display text-4xl sm:text-5xl font-bold text-secondary mb-6">Authentic Nepali, Japanese &amp; Italian Delights</h2>
+                    <p class="text-gray-600 text-lg">Explore our curated menu featuring the finest dishes from three incredible culinary worlds.</p>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-4 mb-12 reveal">
+                    <button class="menu-filter active bg-primary text-white px-6 py-2.5 rounded-full font-semibold transition-all duration-300" data-filter="all">All</button>
+                    <button class="menu-filter bg-gray-100 text-secondary hover:bg-primary hover:text-white px-6 py-2.5 rounded-full font-semibold transition-all duration-300" data-filter="nepali">Nepali</button>
+                    <button class="menu-filter bg-gray-100 text-secondary hover:bg-primary hover:text-white px-6 py-2.5 rounded-full font-semibold transition-all duration-300" data-filter="japanese">Japanese</button>
+                    <button class="menu-filter bg-gray-100 text-secondary hover:bg-primary hover:text-white px-6 py-2.5 rounded-full font-semibold transition-all duration-300" data-filter="italian">Italian</button>
+                </div>
+
+                <div id="menuGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Special Offer Section -->
+    <section class="w-full py-24 relative overflow-hidden">
+        <div class="absolute inset-0">
+            <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1920&q=80" alt="Special dining experience" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-secondary/90"></div>
+        </div>
+        <div class="relative z-10 w-full px-4 sm:px-6 lg:px-8 xl:px-12">
+            <div class="max-w-5xl mx-auto text-center text-white reveal">
+                <div class="inline-flex items-center gap-2 bg-primary/20 backdrop-blur-sm px-4 py-2 rounded-full mb-6 border border-primary/30">
+                    <i class="fas fa-fire text-primary"></i><span class="text-sm font-medium">Limited Time Offer</span>
+                </div>
+                <h2 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold mb-6">Get 20% Off Your First Kathmandu Feast</h2>
+                <p class="text-gray-300 text-xl mb-10 max-w-2xl mx-auto">Experience the best of Nepali, Japanese, and Italian cuisine at Food Hub Nepal.</p>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <button id="offerReservationBtn" class="bg-primary hover:bg-primary-dark text-white px-10 py-4 rounded-full font-semibold transition-all duration-300 transform hover:scale-105 shadow-lg inline-flex items-center gap-2">Reserve a Table <i class="fas fa-calendar-check"></i></button>
+                    <a href="tel:+9771234567890" class="border-2 border-white text-white hover:bg-white hover:text-secondary px-10 py-4 rounded-full font-semibold transition-all duration-300 inline-flex items-center gap-2">Call Us <i class="fas fa-phone"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="w-full py-24 bg-cream">
+        <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-12">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                    <div class="inline-flex items-center gap-2 text-primary font-semibold mb-4"><span class="w-8 h-0.5 bg-primary"></span><span>Gallery</span><span class="w-8 h-0.5 bg-primary"></span></div>
+                    <h2 class="font-display text-4xl sm:text-5xl font-bold text-secondary mb-6">A Visual Feast from Three Worlds</h2>
+                    <p class="text-gray-600 text-lg">Take a journey through our Nepali, Japanese, and Italian creations.</p>
+                </div>
+
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                    <div class="gallery-item relative overflow-hidden rounded-2xl cursor-pointer group reveal">
+                        <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=600&q=80" alt="Nepali momo" class="w-full h-64 object-cover">
+                        <div class="gallery-overlay absolute inset-0 bg-primary/80 opacity-0 transition-opacity duration-300 flex items-center justify-center">
+                            <div class="text-white text-center"><i class="fas fa-search-plus text-3xl mb-2"></i><p class="font-semibold">Nepali Momo</p></div>
+                        </div>
+                    </div>
+                    <div class="gallery-item relative overflow-hidden rounded-2xl cursor-pointer group reveal">
+                        <img src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=600&q=80" alt="Japanese sushi" class="w-full h-64 object-cover">
+                        <div class="gallery-overlay absolute inset-0 bg-primary/80 opacity-0 transition-opacity duration-300 flex items-center justify-center">
+                            <div class="text-white text-center"><i class="fas fa-search-plus text-3xl mb-2"></i><p class="font-semibold">Sushi Platter</p></div>
+                        </div>
+                    </div>
+                    <div class="gallery-item relative overflow-hidden rounded-2xl cursor-pointer group reveal">
+                        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600&q=80" alt="Italian pizza" class="w-full h-64 object-cover">
+                        <div class="gallery-overlay absolute inset-0 bg-primary/80 opacity-0 transition-opacity duration-300 flex items-center justify-center">
+                            <div class="text-white text-center"><i class="fas fa-search-plus text-3xl mb-2"></i><p class="font-semibold">Wood-Fired Pizza</p></div>
+                        </div>
+                    </div>
+                    <div class="gallery-item relative overflow-hidden rounded-2xl cursor-pointer group reveal">
+                        <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=600&q=80" alt="Nepali thali" class="w-full h-64 object-cover">
+                        <div class="gallery-overlay absolute inset-0 bg-primary/80 opacity-0 transition-opacity duration-300 flex items-center justify-center">
+                            <div class="text-white text-center"><i class="fas fa-search-plus text-3xl mb-2"></i><p class="font-semibold">Nepali Thali</p></div>
+                        </div>
+                    </div>
+                    <div class="gallery-item relative overflow-hidden rounded-2xl cursor-pointer group reveal">
+                        <img src="https://images.unsplash.com/photo-1557872943-16a5ac26437e?w=600&q=80" alt="Ramen" class="w-full h-64 object-cover">
+                        <div class="gallery-overlay absolute inset-0 bg-primary/80 opacity-0 transition-opacity duration-300 flex items-center justify-center">
+                            <div class="text-white text-center"><i class="fas fa-search-plus text-3xl mb-2"></i><p class="font-semibold">Japanese Ramen</p></div>
+                        </div>
+                    </div>
+                    <div class="gallery-item relative overflow-hidden rounded-2xl cursor-pointer group reveal">
+                        <img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=600&q=80" alt="Pasta" class="w-full h-64 object-cover">
+                        <div class="gallery-overlay absolute inset-0 bg-primary/80 opacity-0 transition-opacity duration-300 flex items-center justify-center">
+                            <div class="text-white text-center"><i class="fas fa-search-plus text-3xl mb-2"></i><p class="font-semibold">Italian Pasta</p></div>
+                        </div>
+                    </div>
+                    <div class="gallery-item relative overflow-hidden rounded-2xl cursor-pointer group reveal">
+                        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=600&q=80" alt="Gourmet steak" class="w-full h-64 object-cover">
+                        <div class="gallery-overlay absolute inset-0 bg-primary/80 opacity-0 transition-opacity duration-300 flex items-center justify-center">
+                            <div class="text-white text-center"><i class="fas fa-search-plus text-3xl mb-2"></i><p class="font-semibold">Tandoori Grill</p></div>
+                        </div>
+                    </div>
+                    <div class="gallery-item relative overflow-hidden rounded-2xl cursor-pointer group reveal">
+                        <img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=600&q=80" alt="Cocktails" class="w-full h-64 object-cover">
+                        <div class="gallery-overlay absolute inset-0 bg-primary/80 opacity-0 transition-opacity duration-300 flex items-center justify-center">
+                            <div class="text-white text-center"><i class="fas fa-search-plus text-3xl mb-2"></i><p class="font-semibold">Signature Drinks</p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section (kept for old ID) -->
+    <section id="reviews" class="w-full py-24 bg-white">
+
+        <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-12">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                    <div class="inline-flex items-center gap-2 text-primary font-semibold mb-4"><span class="w-8 h-0.5 bg-primary"></span><span>Testimonials</span><span class="w-8 h-0.5 bg-primary"></span></div>
+                    <h2 class="font-display text-4xl sm:text-5xl font-bold text-secondary mb-6">What Our Kathmandu Guests Say</h2>
+                    <p class="text-gray-600 text-lg">From locals to travelers, hear why Food Hub Nepal is the city&apos;s favorite destination.</p>
+                </div>
+
+                <div class="max-w-4xl mx-auto reveal">
+                    <div class="relative bg-cream rounded-3xl p-8 sm:p-12 shadow-xl">
+                        <div class="absolute -top-6 left-1/2 transform -translate-x-1/2 w-16 h-16 bg-primary rounded-full flex items-center justify-center shadow-lg">
+                            <i class="fas fa-quote-right text-white text-2xl"></i>
+                        </div>
+                        <div id="testimonialContainer" class="pt-8"></div>
+                        <div class="flex justify-center gap-3 mt-8">
+                            <button id="prevTestimonial" class="w-12 h-12 rounded-full border-2 border-primary text-primary hover:bg-primary hover:text-white transition-all duration-300 flex items-center justify-center"><i class="fas fa-chevron-left"></i></button>
+                            <button id="nextTestimonial" class="w-12 h-12 rounded-full border-2 border-primary text-primary hover:bg-primary hover:text-white transition-all duration-300 flex items-center justify-center"><i class="fas fa-chevron-right"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="w-full py-24 bg-white">
+        <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-12">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                    <div class="inline-flex items-center gap-2 text-primary font-semibold mb-4">
+                        <span class="w-8 h-0.5 bg-primary"></span>
+                        <span>Reviews</span>
+                        <span class="w-8 h-0.5 bg-primary"></span>
+                    </div>
+                    <h2 class="font-display text-4xl sm:text-5xl font-bold text-secondary mb-6">What Our Kathmandu Guests Say</h2>
+                    <p class="text-gray-600 text-lg">From locals to travelers—see why Food Hub Nepal is loved.</p>
+                </div>
+
+                <div class="max-w-4xl mx-auto reveal">
+                    <div class="relative bg-cream rounded-3xl p-8 sm:p-12 shadow-xl">
+                        <div class="absolute -top-6 left-1/2 transform -translate-x-1/2 w-16 h-16 bg-primary rounded-full flex items-center justify-center shadow-lg">
+                            <i class="fas fa-quote-right text-white text-2xl"></i>
+                        </div>
+                        <div id="testimonialContainer" class="pt-8"></div>
+                        <div class="flex justify-center gap-3 mt-8">
+                            <button id="prevTestimonial" class="w-12 h-12 rounded-full border-2 border-primary text-primary hover:bg-primary hover:text-white transition-all duration-300 flex items-center justify-center">
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                            <button id="nextTestimonial" class="w-12 h-12 rounded-full border-2 border-primary text-primary hover:bg-primary hover:text-white transition-all duration-300 flex items-center justify-center">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="w-full py-24 bg-white">
+
+
+        <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-12">
+            <div class="max-w-7xl mx-auto">
+                <div class="grid lg:grid-cols-2 gap-16">
+                    <div class="text-white reveal">
+                        <div class="inline-flex items-center gap-2 text-primary font-semibold mb-4"><span class="w-8 h-0.5 bg-primary"></span><span>Contact Us</span></div>
+                        <h2 class="font-display text-4xl sm:text-5xl font-bold mb-6">Visit Food Hub Nepal Today</h2>
+                        <p class="text-gray-300 text-lg mb-10">Located in the vibrant heart of Kathmandu. Come experience the finest Nepali, Japanese, and Italian dining.</p>
+                        <div class="space-y-6">
+                            <div class="flex items-start gap-4">
+                                <div class="w-14 h-14 bg-primary/20 rounded-full flex items-center justify-center flex-shrink-0"><i class="fas fa-map-marker-alt text-primary text-xl"></i></div>
+                                <div><h4 class="font-semibold text-xl mb-1">Location</h4><p class="text-gray-300">Thamel, Kathmandu 44600, Nepal</p></div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <div class="w-14 h-14 bg-primary/20 rounded-full flex items-center justify-center flex-shrink-0"><i class="fas fa-phone text-primary text-xl"></i></div>
+                                <div><h4 class="font-semibold text-xl mb-1">Phone</h4><p class="text-gray-300">+977 1-4445678</p></div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <div class="w-14 h-14 bg-primary/20 rounded-full flex items-center justify-center flex-shrink-0"><i class="fas fa-envelope text-primary text-xl"></i></div>
+                                <div><h4 class="font-semibold text-xl mb-1">Email</h4><p class="text-gray-300">hello@foodhubnepal.com</p></div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <div class="w-14 h-14 bg-primary/20 rounded-full flex items-center justify-center flex-shrink-0"><i class="fas fa-clock text-primary text-xl"></i></div>
+                                <div><h4 class="font-semibold text-xl mb-1">Hours</h4><p class="text-gray-300">Sun - Sat: 7:00 AM - 11:00 PM</p></div>
+                            </div>
+                        </div>
+                        <div class="flex gap-4 mt-10">
+                            <a href="#" class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white hover:bg-primary-dark transition-colors"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white hover:bg-primary-dark transition-colors"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white hover:bg-primary-dark transition-colors"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white hover:bg-primary-dark transition-colors"><i class="fab fa-tripadvisor"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="reveal">
+                        <form id="contactForm" class="bg-white rounded-3xl p-8 sm:p-10 shadow-xl">
+                            <h3 class="font-display text-2xl font-bold text-secondary mb-6">Send us a Message</h3>
+                            <div class="space-y-5">
+                                <div><label class="block text-secondary font-medium mb-2">Your Name</label><input type="text" required class="w-full px-5 py-3 rounded-xl border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all" placeholder="John Doe"></div>
+                                <div><label class="block text-secondary font-medium mb-2">Email Address</label><input type="email" required class="w-full px-5 py-3 rounded-xl border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all" placeholder="john@example.com"></div>
+                                <div><label class="block text-secondary font-medium mb-2">Subject</label><input type="text" required class="w-full px-5 py-3 rounded-xl border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all" placeholder="Reservation Inquiry"></div>
+                                <div><label class="block text-secondary font-medium mb-2">Message</label><textarea rows="4" required class="w-full px-5 py-3 rounded-xl border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all resize-none" placeholder="Write your message here..."></textarea></div>
+                                <button type="submit" class="w-full bg-primary hover:bg-primary-dark text-white py-4 rounded-xl font-semibold transition-all duration-300 transform hover:scale-[1.02]">Send Message</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="w-full bg-dark text-white py-16">
+        <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-12">
+            <div class="max-w-7xl mx-auto">
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+                    <div>
+                        <div class="flex items-center gap-2 mb-6">
+                            <div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center"><i class="fas fa-utensils text-white text-lg"></i></div>
+                            <span class="font-display text-2xl font-bold">Food Hub</span>
+                        </div>
+                        <p class="text-gray-400 mb-6">Nepal&apos;s premier destination for authentic Nepali, Japanese, and Italian cuisine. Food that will make you come.</p>
+                    </div>
+                    <div>
+                        <h4 class="font-display text-xl font-bold mb-6">Quick Links</h4>
+                        <ul class="space-y-3">
+                            <li><a href="#home" class="text-gray-400 hover:text-primary transition-colors">Home</a></li>
+                            <li><a href="#about" class="text-gray-400 hover:text-primary transition-colors">About Us</a></li>
+                            <li><a href="#menu" class="text-gray-400 hover:text-primary transition-colors">Our Menu</a></li>
+                            <li><a href="#gallery" class="text-gray-400 hover:text-primary transition-colors">Gallery</a></li>
+                            <li><a href="#contact" class="text-gray-400 hover:text-primary transition-colors">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-display text-xl font-bold mb-6">Opening Hours</h4>
+                        <ul class="space-y-3 text-gray-400">
+                            <li class="flex justify-between"><span>Sunday - Friday</span><span>7AM - 11PM</span></li>
+                            <li class="flex justify-between"><span>Saturday</span><span>8AM - 12AM</span></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-display text-xl font-bold mb-6">Newsletter</h4>
+                        <p class="text-gray-400 mb-4">Subscribe for special offers and updates.</p>
+                        <form id="newsletterForm" class="flex gap-2">
+                            <input type="email" required placeholder="Your email" class="flex-1 px-4 py-3 rounded-full bg-white/10 border border-white/20 text-white placeholder-gray-400 outline-none focus:border-primary transition-colors">
+                            <button type="submit" class="bg-primary hover:bg-primary-dark text-white px-6 py-3 rounded-full transition-colors"><i class="fas fa-paper-plane"></i></button>
+                        </form>
+                    </div>
+                </div>
+                <div class="border-t border-white/10 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+                    <p class="text-gray-400 text-sm">&copy; 2026 Food Hub Nepal. All rights reserved.</p>
+                    <div class="flex gap-6 text-sm text-gray-400"><a href="#" class="hover:text-primary transition-colors">Privacy Policy</a><a href="#" class="hover:text-primary transition-colors">Terms of Service</a></div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="fixed bottom-8 right-8 w-12 h-12 bg-primary text-white rounded-full shadow-lg flex items-center justify-center opacity-0 invisible transition-all duration-300 hover:bg-primary-dark z-40">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Reservation Modal -->
+    <div id="reservationModal" class="modal fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4">
+        <div class="modal-content bg-white rounded-3xl w-full max-w-lg p-8 sm:p-10 shadow-2xl relative">
+            <button id="closeModal" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-gray-100 hover:bg-primary hover:text-white transition-colors flex items-center justify-center"><i class="fas fa-times"></i></button>
+            <div class="text-center mb-8">
+                <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4"><i class="fas fa-calendar-check text-primary text-2xl"></i></div>
+                <h3 class="font-display text-3xl font-bold text-secondary">Book a Table</h3>
+                <p class="text-gray-600 mt-2">Reserve your spot at Food Hub Nepal</p>
+            </div>
+            <form id="reservationForm" class="space-y-5">
+                <div><label class="block text-secondary font-medium mb-2">Full Name</label><input type="text" required class="w-full px-5 py-3 rounded-xl border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all" placeholder="John Doe"></div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div><label class="block text-secondary font-medium mb-2">Date</label><input type="date" required class="w-full px-5 py-3 rounded-xl border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all"></div>
+                    <div><label class="block text-secondary font-medium mb-2">Time</label><input type="time" required class="w-full px-5 py-3 rounded-xl border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all"></div>
+                </div>
+                <div><label class="block text-secondary font-medium mb-2">Number of Guests</label><select required class="w-full px-5 py-3 rounded-xl border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all"><option value="">Select guests</option><option value="1">1 Person</option><option value="2">2 People</option><option value="3">3 People</option><option value="4">4 People</option><option value="5">5 People</option><option value="6">6+ People</option></select></div>
+                <div><label class="block text-secondary font-medium mb-2">Phone Number</label><input type="tel" required class="w-full px-5 py-3 rounded-xl border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all" placeholder="+977 98XXXXXXXX"></div>
+                <div><label class="block text-secondary font-medium mb-2">Preferred Cuisine</label><select class="w-full px-5 py-3 rounded-xl border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all"><option value="">No preference</option><option value="nepali">Nepali</option><option value="japanese">Japanese</option><option value="italian">Italian</option></select></div>
+                <div><label class="block text-secondary font-medium mb-2">Special Requests</label><textarea rows="3" class="w-full px-5 py-3 rounded-xl border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all resize-none" placeholder="Any dietary requirements or special occasions..."></textarea></div>
+                <button type="submit" class="w-full bg-primary hover:bg-primary-dark text-white py-4 rounded-xl font-semibold transition-all duration-300 transform hover:scale-[1.02]">Confirm Reservation</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Success Notification -->
+    <div id="notification" class="fixed top-24 right-4 bg-white rounded-xl shadow-2xl p-6 transform translate-x-full transition-transform duration-300 z-50 max-w-sm border-l-4 border-primary">
+        <div class="flex items-start gap-4">
+            <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0"><i class="fas fa-check text-green-600"></i></div>
+            <div>
+                <h4 class="font-semibold text-secondary">Success!</h4>
+                <p id="notificationMessage" class="text-gray-600 text-sm mt-1">Your submission has been received.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/app.js" defer></script>
+</body>
+</html>
+
